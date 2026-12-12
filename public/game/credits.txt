@@ -1,0 +1,15 @@
+Miguel World — artwork from the game's assets/ directory
+
+Dino32-IDLE.png, Dino32-JUMP.png (dinopixel/CHARACTER/DINO32/),
+items/banana.png and icon/icon.png
+DinoPixel Platformer by Temoana, CC0 1.0
+https://temoana.itch.io/dinopixelplatformer
+
+backgrounds/clouds.png, backgrounds/canopy_far.png,
+backgrounds/canopy_near.png, grass.png (tile 2,3 from tiles/jungle_terrain.png) and
+opp_jungle/environment/tiles/jungle/tile_jungle_plants_objects.png
+Based on the Open Pixel Project jungle tiles, CC0 1.0
+http://www.openpixelproject.com/
+
+ui/hud/heart_full.png and the Miguel Pixel font are original Miguel World assets.
+miguel.otf converts ui/font/pixel_font.fnt and its PNG atlas to vector outlines.
