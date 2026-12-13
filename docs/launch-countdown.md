@@ -39,15 +39,15 @@ Set CSS variables in `app/app.css` for sky **#6DC2CA** from `project.godot`, out
 
 ## 2. Replace the starter route
 
-- Keep the existing index route in `app/routes.ts` and server rendering enabled. Replace `Welcome` in `app/routes/home.tsx` with a semantic main section, one heading, a countdown component, and decorative scene layers. Replace starter metadata with the game name and a launch description.
+- Keep the existing index route in `app/routes.ts` and pre-render it at build time with runtime SSR disabled. Replace `Welcome` in `app/routes/home.tsx` with a semantic main section, one heading, a countdown component, and decorative scene layers. Replace starter metadata with the game name and a launch description.
 - In `app/root.tsx`, match the document language to the approved copy and link the favicon. Remove the starter Inter request if unused. Replace the automatic dark theme in `app/app.css` so the game colors stay consistent.
 - Use fixed-width digits to prevent movement every second. Hide decorative sprites from assistive technology. Disable sprite motion and cloud drift for reduced motion. Provide a pause control for ongoing motion and timer updates, keeping the launch date visible.
 
 ## 3. Configure the launch and countdown
 
 - Launch at **00:00 on 18 December 2026 in Lisbon**, the instant 17 December ends. In `app/launch.ts`, set the target to `2026-12-18T00:00:00+00:00` and the display zone to `Europe/Lisbon`. Use the same instant worldwide for both platforms.
-- Render the Portuguese date and Lisbon time in a `time` element before launch, including when JavaScript is unavailable. Use the home route loader to determine whether the launch has passed so that a fresh request after midnight returns the buttons immediately.
-- In `app/components/Countdown.tsx`, render the same initial markup on the server and first client render. Start the clock after mount. Each second, calculate the remaining time from the target and current time, round up to whole seconds and clamp at zero. Recalculate on tab return or resume. Clear timers and listeners on unmount or expiry.
+- Render the Portuguese date and Lisbon time in a `time` element before launch, including when JavaScript is unavailable. The loader checks the launch date at build time. For builds published before launch, the browser switches to the buttons at midnight or on a later visit.
+- In `app/components/Countdown.tsx`, render the same initial markup at build time and on the first client render. Start the clock after mount. Each second, calculate the remaining time from the target and current time, round up to whole seconds and clamp at zero. Recalculate on tab return or resume. Clear timers and listeners on unmount or expiry.
 - At zero, replace the countdown and date with “A aventura começa agora!” and the actions below. Announce the change once, keeping per-second updates silent. Play the jump only for visitors who witness the transition.
 
 ### Launch actions
@@ -59,7 +59,7 @@ Use two prominent links styled like the game's buttons. Stack them on narrow scr
 | Descarregar APK para Android | `/downloads/MiguelWorld.apk` | Direct download using a native anchor with the `download` attribute. |
 | Jogar no navegador | [https://example.com](https://example.com) | Open the web game in the same tab. Keep this temporary URL in `app/launch.ts` for easy replacement. |
 
-The Android preset exports to `../dino-game/build/android/MiguelWorld.apk`. To include the signed release APK, copy it into the website at `public/downloads/MiguelWorld.apk` before running `npm run build`. The loader checks `public/downloads/` in development and `build/client/downloads/` in production. Until then, show “APK para Android em breve” in place of a broken download link. If the file must remain private before midnight, schedule publication at launch since hiding a public link does not restrict direct access.
+The Android preset exports to `../dino-game/build/android/MiguelWorld.apk`. To include the signed release APK, copy it into the website at `public/downloads/MiguelWorld.apk` before running `npm run build`. The loader checks `public/downloads/` in development and `build/client/downloads/` during the production build. Until then, show “APK para Android em breve” in place of a broken download link. If the file must remain private before midnight, schedule publication at launch since hiding a public link does not restrict direct access.
 
 ## 4. Verify before publishing
 

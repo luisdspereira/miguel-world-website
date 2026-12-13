@@ -1,87 +1,31 @@
-# Welcome to React Router!
+# Miguel World
 
-A modern, production-ready template for building full-stack React applications using React Router.
+The launch page uses React Router with runtime SSR disabled. The build
+pre-renders the homepage and checks whether the Android APK is available.
+The browser runs the countdown using the launch instant in `app/launch.ts`.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## Development
 
-## Features
+Use Node 22.22.0 or newer. Run `npm ci`, then `npm run dev` and open
+[localhost:5173](http://localhost:5173).
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+Run `npm run typecheck` and `node --test tests/launch.test.mjs` to check the app.
 
-## Getting Started
+## Static deployment
 
-### Installation
+Run `npm ci` and `npm run build`. Publish the entire `build/client` directory,
+including `index.html` and `_.data`. No start command is needed on the host.
+Use `npm start` to preview the built site locally.
 
-Install the dependencies:
+To enable the Android download, include `public/downloads/MiguelWorld.apk`
+before building and redeploy. Anyone with the file URL can download it once
+published. Set the web game URL in `app/launch.ts`.
 
-```bash
-npm install
+## Docker
+
+The optional Docker image serves the static build with Nginx.
+
+```sh
+docker build -t miguel-world .
+docker run --rm -p 3000:80 miguel-world
 ```
-
-### Development
-
-Start the development server with HMR:
-
-```bash
-npm run dev
-```
-
-Your application will be available at `http://localhost:5173`.
-
-## Building for Production
-
-Create a production build:
-
-```bash
-npm run build
-```
-
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.

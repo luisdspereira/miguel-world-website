@@ -17,7 +17,7 @@ export function loader() {
   const root = import.meta.env.DEV ? "public" : "build/client";
   const file = statSync(root + launch.apk, { throwIfNoEntry: false });
   return {
-    initialSeconds: secondsRemaining(Date.now()),
+    launched: secondsRemaining(Date.now()) === 0,
     apkAvailable: !!file?.isFile() && file.size > 0,
   };
 }

@@ -27,13 +27,13 @@ function Jungle({ jumping }: { jumping: boolean }) {
   );
 }
 
-function Timer({ seconds }: { seconds: number }) {
+function Timer({ seconds }: { seconds: number | null }) {
   return (
     <>
       <div className="timer" role="timer" aria-label="Tempo até ao lançamento">
-        {countdownUnits(seconds).map(({ label, value }) => (
+        {countdownUnits(seconds ?? 0).map(({ label, value }) => (
           <div className="unit" key={label}>
-            <span className="number">{String(value).padStart(2, "0")}</span>
+            <span className="number">{seconds === null ? "--" : String(value).padStart(2, "0")}</span>
             <span>{label}</span>
           </div>
         ))}
@@ -62,12 +62,13 @@ function LaunchActions({ apkAvailable }: { apkAvailable: boolean }) {
   );
 }
 
-type Props = { initialSeconds: number; apkAvailable: boolean };
+type Props = { launched: boolean; apkAvailable: boolean };
 
-export function Countdown({ initialSeconds, apkAvailable }: Props) {
-  const [seconds, setSeconds] = useState(initialSeconds);
+export function Countdown({ launched, apkAvailable }: Props) {
+  // Never bake a stale countdown into the pre-rendered HTML.
+  const [seconds, setSeconds] = useState<number | null>(launched ? 0 : null);
   const [paused, setPaused] = useState(false);
-  const [startedBeforeLaunch] = useState(initialSeconds > 0);
+  const [startedBeforeLaunch, setStartedBeforeLaunch] = useState(false);
   const { revalidate } = useRevalidator();
   const live = seconds === 0;
 
@@ -76,8 +77,9 @@ export function Countdown({ initialSeconds, apkAvailable }: Props) {
     function tick() {
       const remaining = secondsRemaining(Date.now());
       setSeconds(remaining);
-      // The release file may have appeared since this page was opened.
-      if (remaining === 0) void revalidate();
+      if (remaining > 0) setStartedBeforeLaunch(true);
+      // A newer static build could include the APK by launch time.
+      else void revalidate();
     }
     tick();
     const interval = window.setInterval(tick, 1000);
