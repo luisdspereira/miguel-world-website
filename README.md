@@ -20,12 +20,3 @@ Use `npm start` to preview the built site locally.
 To enable the Android download, include `public/downloads/MiguelWorld.apk`
 before building and redeploy. Anyone with the file URL can download it once
 published. Set the web game URL in `app/launch.ts`.
-
-## Docker
-
-The optional Docker image serves the static build with Nginx.
-
-```sh
-docker build -t miguel-world .
-docker run --rm -p 3000:80 miguel-world
-```
