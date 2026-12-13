@@ -44,7 +44,7 @@ function Timer({ seconds }: { seconds: number | null }) {
         </svg>
         {day} às {hour}
       </time>
-      <p className="details">Hora de Lisboa <span>•</span> Android e Web</p>
+      <p className="details">Android e Web</p>
     </>
   );
 }

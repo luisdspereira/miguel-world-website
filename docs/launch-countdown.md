@@ -14,7 +14,6 @@ Use European Portuguese to match the game. The proposed layout reads from top to
        dias   horas   min    seg
 
      18 de dezembro de 2026 às 00:00
-             Hora de Lisboa
              Android e Web
 
               Miguel   🍌

@@ -167,7 +167,6 @@
 .content time { margin-top: 4.6cqw; font-size: 3cqw; }
 .content time svg { width: .9em; }
 .details { margin-top: 1.3cqw; font-size: 2.5cqw; }
-.details span { font-family: sans-serif; }
 
 .actions {
   display: flex;
