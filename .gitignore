@@ -5,3 +5,7 @@
 # React Router
 /.react-router/
 /build/
+
+# Staged Godot release files
+/public/play/
+/public/downloads/*.apk

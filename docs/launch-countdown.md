@@ -49,19 +49,34 @@ Set CSS variables in `app/app.css` for sky **#6DC2CA** from `project.godot`, out
 - In `app/components/Countdown.tsx`, render the same initial markup at build time and on the first client render. Start the clock after mount. Each second, calculate the remaining time from the target and current time, round up to whole seconds and clamp at zero. Recalculate on tab return or resume. Clear timers and listeners on unmount or expiry.
 - At zero, replace the countdown and date with “A aventura começa agora!” and the actions below. Announce the change once, keeping per-second updates silent. Play the jump only for visitors who witness the transition.
 
-### Launch actions
+### Launch actions for version 1.0.1
 
-Use two prominent links styled like the game's buttons. Stack them on narrow screens.
-
-| Label | Destination | Behavior |
+| Button | Public URL | Behavior |
 | --- | --- | --- |
-| Descarregar APK para Android | `/downloads/MiguelWorld.apk` | Direct download using a native anchor with the `download` attribute. |
-| Jogar no navegador | [https://example.com](https://example.com) | Open the web game in the same tab. Keep this temporary URL in `app/launch.ts` for easy replacement. |
+| Jogar no navegador | `/play/` | Open the game in the same tab. Browser Back returns to the homepage. |
+| Descarregar APK para Android | `/downloads/MiguelWorld-1.0.1.apk` | Download the verified release file through a native link with the `download` attribute. |
 
-The Android preset exports to `../dino-game/build/android/MiguelWorld.apk`. To include the signed release APK, copy it into the website at `public/downloads/MiguelWorld.apk` before running `npm run build`. The loader checks `public/downloads/` in development and `build/client/downloads/` during the production build. Until then, show “APK para Android em breve” in place of a broken download link. If the file must remain private before midnight, schedule publication at launch since hiding a public link does not restrict direct access.
+Use **`/play/`**. It describes the action and leaves `/game/` for the homepage artwork it already serves. The trailing slash lets the game load its files relative to the correct directory. Keep this URL stable across releases. A normal anchor loads Godot as its own document, so there is no need for a React route, iframe or additional pre-render target. The homepage stays lightweight until someone chooses to play.
 
-## 4. Verify before publishing
+## 4. Prepare the release files
 
-- Run `node --test tests/launch.test.mjs`, `npm run typecheck` and `npm run build` in the website repository. Serve the production build and check for hydration warnings and missing assets.
-- Simulate 17 December at 23:59:59 Lisbon time and verify one second remains. Check the transition at midnight, a backgrounded tab, and a fresh visit after launch. Verify that visitors in different time zones reach zero at the same instant.
-- Check 320 px mobile, landscape phone, and desktop layouts, 200% zoom, keyboard operation, reduced motion and screen-reader output. Compare the artwork against the jungle scene and verify that the Android link downloads the signed APK and the web link opens `https://example.com` until the game URL is supplied. Test the missing-APK fallback too.
+Use `../dino-game/build/host/` as the local source directory. Keep the two original files unchanged. Never expose local filesystem paths in the HTML.
+
+1. **Web** — Extract the nine files in `MiguelWorld-1.0.1-web.zip` directly into a clean `public/play/` directory. Check for `public/play/index.html`, the script, both audio worklets, icons, splash image, `index.pck` and `index.wasm`. Preserve the filenames. The archive passed its integrity check. The export is single-threaded and uses WebGL 2.0.
+2. **Android** — The supplied `android/MiguelWorld-1.0.1.apk` identifies itself as `com.miguelworld.game`, version 1.0.1, code 2. Android SDK Build Tools 35.0.1 reported `DOES NOT VERIFY` and `Missing META-INF/MANIFEST.MF`. Obtain a release signed with the game's intended key, then run [apksigner verify](https://developer.android.com/tools/apksigner) and confirm the signing certificate. Test installation on Android before copying the verified APK to `public/downloads/MiguelWorld-1.0.1.apk`. Exclude the debug APK.
+3. **Packaging** — Keep generated release files out of Git. Stage them locally before building the cPanel ZIP. For a future automated build, supply those same artifacts to the build environment. Clear stale release files before staging each version.
+
+## 5. Connect the buttons
+
+- Set `launch.web` and `launch.apk` in `app/launch.ts` to the public URLs above. Keep the shared Lisbon countdown unchanged.
+- In `app/routes/home.tsx`, check the staged web files independently of the APK. The current APK check tests file presence and size only. Verify signing before staging. Keep the existing development and production build directories.
+- In `app/components/Countdown.tsx`, keep the buttons hidden until launch. Enable each available platform independently. Show “APK para Android em breve” or “Versão web em breve” when its files are unavailable. Recheck availability when the countdown ends.
+- Update the README with the release paths and staging steps. Keep `ssr: false` and pre-render only the homepage.
+
+## 6. Verify and publish
+
+- Run `node --test tests/launch.test.mjs`, `npm run typecheck` and `npm run build`. Package the contents of `build/client/` with the homepage at the ZIP root and the game under `play/`. Include the signed download only when ready.
+- Serve the extracted ZIP over HTTPS. Confirm that `/play` redirects to `/play/`, direct visits and reloads open Godot, and the host serves `index.wasm` as `application/wasm`. Ensure the host serves the game files before any homepage rewrite.
+- Simulate 17 December at 23:59:59 Lisbon time, midnight and a fresh visit after launch. Verify both the web-only and full release states. Check that the homepage downloads no game engine files before Play is selected.
+- Test keyboard and touch controls, audio after interaction, saved progress after reload and Back navigation. Compare the downloaded APK checksum with the verified release.
+- On cPanel, extract the deployment ZIP into the domain's document root. Published files are directly accessible even when buttons are hidden. If early access matters, publish the game and APK at launch and refresh the homepage data at the same time.

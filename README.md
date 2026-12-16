@@ -1,7 +1,7 @@
 # Miguel World
 
 The launch page uses React Router with runtime SSR disabled. The build
-pre-renders the homepage and checks whether the Android APK is available.
+pre-renders the homepage and checks for the staged Godot web export.
 The browser runs the countdown using the launch instant in `app/launch.ts`.
 
 ## Development
@@ -11,12 +11,35 @@ Use Node 22.22.0 or newer. Run `npm ci`, then `npm run dev` and open
 
 Run `npm run typecheck` and `node --test tests/launch.test.mjs` to check the app.
 
+## Web game
+
+The Godot export is excluded from Git. On a fresh checkout, extract the
+release into an empty `public/play/` directory before development or a build.
+If the game project is next to this repository, run
+
+```sh
+unzip ../dino-game/build/host/MiguelWorld-1.0.1-web.zip -d public/play
+```
+
+Keep all nine files together, including `public/play/index.html`. Visit
+`/play/` directly to test the game. A build without the required game files
+displays “Versão web em breve” instead.
+
+Open `/?preview=1` to see the launch screen early. The flag is public and
+only affects the current URL. It leaves Android availability unchanged.
+Return to `/` to see the normal countdown before launch.
+
 ## Static deployment
 
 Run `npm ci` and `npm run build`. Publish the entire `build/client` directory,
-including `index.html` and `_.data`. No start command is needed on the host.
+including `index.html`, `_.data` and `play/`. No start command is needed on the host.
 Use `npm start` to preview the built site locally.
 
-To enable the Android download, include `public/downloads/MiguelWorld.apk`
-before building and redeploy. Anyone with the file URL can download it once
-published. Set the web game URL in `app/launch.ts`.
+Serve the site over HTTPS with `/play/` resolving to `play/index.html` and
+`.wasm` served as `application/wasm`. Publishing the directory makes the
+game accessible directly even during the countdown.
+
+Android is pending. Keep APKs out of `public/` until the release is approved.
+For a future Android release, verify the signature, stage the verified APK
+under `public/downloads/`, update `launch.apk` and set `launch.androidEnabled`
+to `true` in `app/launch.ts`, then rebuild and redeploy.

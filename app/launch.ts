@@ -1,8 +1,9 @@
 export const launch = {
   date: "2026-12-18T00:00:00+00:00",
   timeZone: "Europe/Lisbon",
-  apk: "/downloads/MiguelWorld.apk",
-  web: "https://example.com",
+  androidEnabled: false,
+  apk: "/downloads/MiguelWorld-1.0.1.apk",
+  web: "/play/",
 };
 
 const target = Date.parse(launch.date);

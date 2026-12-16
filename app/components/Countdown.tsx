@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useRevalidator } from "react-router";
+import { useRevalidator, useSearchParams } from "react-router";
 import { countdownUnits, launch, secondsRemaining } from "../launch";
 
 const date = new Date(launch.date);
@@ -49,7 +49,9 @@ function Timer({ seconds }: { seconds: number | null }) {
   );
 }
 
-function LaunchActions({ apkAvailable }: { apkAvailable: boolean }) {
+type Availability = { apkAvailable: boolean; webAvailable: boolean };
+
+function LaunchActions({ apkAvailable, webAvailable }: Availability) {
   return (
     <div className="actions">
       {apkAvailable ? (
@@ -57,20 +59,31 @@ function LaunchActions({ apkAvailable }: { apkAvailable: boolean }) {
       ) : (
         <span>APK para Android em breve</span>
       )}
-      <a href={launch.web}>Jogar no navegador</a>
+      {webAvailable ? (
+        <a href={launch.web}>Jogar no navegador</a>
+      ) : (
+        <span>Versão web em breve</span>
+      )}
     </div>
   );
 }
 
-type Props = { launched: boolean; apkAvailable: boolean };
+type Props = Availability & { launched: boolean };
 
-export function Countdown({ launched, apkAvailable }: Props) {
+export function Countdown({ launched, ...availability }: Props) {
   // Never bake a stale countdown into the pre-rendered HTML.
   const [seconds, setSeconds] = useState<number | null>(launched ? 0 : null);
   const [paused, setPaused] = useState(false);
   const [startedBeforeLaunch, setStartedBeforeLaunch] = useState(false);
   const { revalidate } = useRevalidator();
-  const live = seconds === 0;
+  const [searchParams] = useSearchParams();
+  const [preview, setPreview] = useState(false);
+  const live = preview || seconds === 0;
+
+  // The static HTML is shared by all URLs. Apply the preview after hydration.
+  useEffect(() => {
+    setPreview(searchParams.get("preview") === "1");
+  }, [searchParams]);
 
   useEffect(() => {
     if (paused || live) return;
@@ -78,7 +91,7 @@ export function Countdown({ launched, apkAvailable }: Props) {
       const remaining = secondsRemaining(Date.now());
       setSeconds(remaining);
       if (remaining > 0) setStartedBeforeLaunch(true);
-      // A newer static build could include the APK by launch time.
+      // Check for new release files when the countdown ends.
       else void revalidate();
     }
     tick();
@@ -92,7 +105,7 @@ export function Countdown({ launched, apkAvailable }: Props) {
 
   return (
     <main className={paused ? "scene paused" : "scene"}>
-      <Jungle jumping={live && startedBeforeLaunch} />
+      <Jungle jumping={seconds === 0 && startedBeforeLaunch} />
       <div className="hud">
         <div className="hearts" aria-hidden="true" />
         <button
@@ -109,7 +122,7 @@ export function Countdown({ launched, apkAvailable }: Props) {
         <p className="intro" role="status">
           {live ? "A aventura começa agora!" : "A aventura começa em"}
         </p>
-        {live ? <LaunchActions apkAvailable={apkAvailable} /> : <Timer seconds={seconds} />}
+        {live ? <LaunchActions {...availability} /> : <Timer seconds={seconds} />}
       </div>
     </main>
   );
