@@ -8,7 +8,7 @@ export function meta() {
     { title: "Miguel World | Android e Web" },
     {
       name: "description",
-      content: "A aventura de Miguel na selva começa a 18 de dezembro de 2026. Joga no navegador. Versão para Android em breve.",
+      content: "A aventura de Miguel na selva começa a 18 de dezembro de 2026. Joga no navegador ou descarrega o APK para Android.",
     },
   ];
 }

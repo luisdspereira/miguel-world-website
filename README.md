@@ -1,7 +1,7 @@
 # Miguel World
 
 The launch page uses React Router with runtime SSR disabled. The build
-pre-renders the homepage and checks for the staged Godot web export.
+pre-renders the homepage and checks for the staged Godot web export and Android APK.
 The browser runs the countdown using the launch instant in `app/launch.ts`.
 
 ## Development
@@ -18,7 +18,7 @@ release into an empty `public/play/` directory before development or a build.
 If the game project is next to this repository, run
 
 ```sh
-unzip ../dino-game/build/host/MiguelWorld-1.0.1-web.zip -d public/play
+unzip ../dino-game/build/host/MiguelWorld-1.0.2-web.zip -d public/play
 ```
 
 Keep all nine files together, including `public/play/index.html`. Visit
@@ -39,7 +39,18 @@ Serve the site over HTTPS with `/play/` resolving to `play/index.html` and
 `.wasm` served as `application/wasm`. Publishing the directory makes the
 game accessible directly even during the countdown.
 
-Android is pending. Keep APKs out of `public/` until the release is approved.
-For a future Android release, verify the signature, stage the verified APK
-under `public/downloads/`, update `launch.apk` and set `launch.androidEnabled`
-to `true` in `app/launch.ts`, then rebuild and redeploy.
+### Android
+
+Version 1.0.2 enables the Android link when the matching APK is present.
+To stage it before building, run these commands with Android SDK Build Tools
+on your PATH.
+
+```sh
+apk=../dino-game/build/host/android/MiguelWorld-1.0.2.apk
+apksigner verify --verbose "$apk" && mkdir -p public/downloads && cp "$apk" public/downloads/
+```
+
+The APK and web export are excluded from Git. Both files and the preview
+are publicly accessible as soon as the static site is published. For future
+releases, update `launch.apk` in `app/launch.ts` and remove obsolete downloads
+from the deployment directory.

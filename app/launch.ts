@@ -1,8 +1,8 @@
 export const launch = {
   date: "2026-12-18T00:00:00+00:00",
   timeZone: "Europe/Lisbon",
-  androidEnabled: false,
-  apk: "/downloads/MiguelWorld-1.0.1.apk",
+  androidEnabled: true,
+  apk: "/downloads/MiguelWorld-1.0.2.apk",
   web: "/play/",
 };
 
