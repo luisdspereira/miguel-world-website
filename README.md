@@ -18,7 +18,7 @@ release into an empty `public/play/` directory before development or a build.
 If the game project is next to this repository, run
 
 ```sh
-unzip ../dino-game/build/host/MiguelWorld-1.0.3-web.zip -d public/play
+unzip ../dino-game/build/host/MiguelWorld-1.0.4-web.zip -d public/play
 ```
 
 Keep all nine files together, including `public/play/index.html`. Visit
@@ -41,12 +41,12 @@ game accessible directly even during the countdown.
 
 ### Android
 
-Version 1.0.3 enables the Android link when the matching APK is present.
+Version 1.0.4 enables the Android link when the matching APK is present.
 To stage it before building, run these commands with Android SDK Build Tools
 on your PATH.
 
 ```sh
-apk=../dino-game/build/host/android/MiguelWorld-1.0.3.apk
+apk=../dino-game/build/host/android/MiguelWorld-1.0.4.apk
 apksigner verify --verbose "$apk" && mkdir -p public/downloads && cp "$apk" public/downloads/
 ```
 

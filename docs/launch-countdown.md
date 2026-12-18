@@ -49,12 +49,12 @@ Set CSS variables in `app/app.css` for sky **#6DC2CA** from `project.godot`, out
 - In `app/components/Countdown.tsx`, render the same initial markup at build time and on the first client render. Start the clock after mount. Each second, calculate the remaining time from the target and current time, round up to whole seconds and clamp at zero. Recalculate on tab return or resume. Clear timers and listeners on unmount or expiry.
 - At zero, replace the countdown and date with “A aventura começa agora!” and the actions below. Announce the change once, keeping per-second updates silent. Play the jump only for visitors who witness the transition.
 
-### Launch actions for version 1.0.3
+### Launch actions for version 1.0.4
 
 | Button | Public URL | Behavior |
 | --- | --- | --- |
 | Jogar no navegador | `/play/` | Open the game in the same tab. Browser Back returns to the homepage. |
-| Descarregar APK para Android | `/downloads/MiguelWorld-1.0.3.apk` | Download the verified release file through a native link with the `download` attribute. |
+| Descarregar APK para Android | `/downloads/MiguelWorld-1.0.4.apk` | Download the verified release file through a native link with the `download` attribute. |
 
 Use **`/play/`**. It describes the action and leaves `/game/` for the homepage artwork it already serves. The trailing slash lets the game load its files relative to the correct directory. Keep this URL stable across releases. A normal anchor loads Godot as its own document, so there is no need for a React route, iframe or additional pre-render target. The homepage stays lightweight until someone chooses to play.
 
@@ -62,8 +62,8 @@ Use **`/play/`**. It describes the action and leaves `/game/` for the homepage a
 
 Use `../dino-game/build/host/` as the local source directory. Keep the two original files unchanged. Never expose local filesystem paths in the HTML.
 
-1. **Web** — Extract the nine files in `MiguelWorld-1.0.3-web.zip` directly into a clean `public/play/` directory. Check for `public/play/index.html`, the script, both audio worklets, icons, splash image, `index.pck` and `index.wasm`. Preserve the filenames. The archive passed its integrity check. The export is single-threaded and uses WebGL 2.0.
-2. **Android** — The supplied `android/MiguelWorld-1.0.3.apk` identifies itself as `com.miguelworld.game`, version 1.0.3, code 4, for `arm64-v8a`. It passed [apksigner verify](https://developer.android.com/tools/apksigner) with v2 and v3 signatures. Stage it at `public/downloads/MiguelWorld-1.0.3.apk`. Exclude the debug APK.
+1. **Web** — Extract the nine files in `MiguelWorld-1.0.4-web.zip` directly into a clean `public/play/` directory. Check for `public/play/index.html`, the script, both audio worklets, icons, splash image, `index.pck` and `index.wasm`. Preserve the filenames. The archive passed its integrity check. The export is single-threaded and uses WebGL 2.0.
+2. **Android** — The supplied `android/MiguelWorld-1.0.4.apk` identifies itself as `com.miguelworld.game`, version 1.0.4, code 5, for `arm64-v8a`. It passed [apksigner verify](https://developer.android.com/tools/apksigner) with v2 and v3 signatures. Stage it at `public/downloads/MiguelWorld-1.0.4.apk`. Exclude the debug APK.
 3. **Packaging** — Keep generated release files out of Git. Stage them locally before building the cPanel ZIP. For a future automated build, supply those same artifacts to the build environment. Clear stale release files before staging each version.
 
 ## 5. Connect the buttons
